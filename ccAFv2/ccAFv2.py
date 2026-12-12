@@ -398,7 +398,7 @@ def predict_labels(new_data, species='human', gene_id='ensembl', threshold=0, in
 
     # Prepare gene expression data for prediction
     prep_data = _prep_predict_data(new_data, genes)
-    prep_data = prep_data.reindex(genes)
+    prep_data = prep_data[genes]
 
 
     ## Add 10 angular bins

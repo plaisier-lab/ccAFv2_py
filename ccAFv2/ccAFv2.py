@@ -414,7 +414,7 @@ def predict_labels(new_data, species='human', gene_id='ensembl', threshold=0, in
     n_bins = 10
     tmp_df = angles_to_vonmises_bins(list(theta), n_bins=n_bins, kappa=4.0)
     tmp_df.index = new_data.obs_names
-    tmp_df_scaled = pd.DataFrame(_scale(tmp_df.T).T, index = ['bin_0','bin_1','bin_2','bin_3','bin_4','bin_5','bin_6','bin_7','bin_8','bin_9'], columns = prep_data.columns)
+    tmp_df_scaled = pd.DataFrame(_scale(tmp_df.T), index = prep_data.inex, columns = ['bin_0','bin_1','bin_2','bin_3','bin_4','bin_5','bin_6','bin_7','bin_8','bin_9'])
     prep_data.to_csv('prep_data.csv')
     tmp_df_scaled.to_csv('tmp_df_scaled.csv')
     prep_data_angBins = pd.concat([prep_data, tmp_df_scaled], axis=1)

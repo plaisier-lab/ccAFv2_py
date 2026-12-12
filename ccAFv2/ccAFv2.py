@@ -85,8 +85,9 @@ def _scale(df1):
     pd.DataFrame
         DataFrame of scRNA-seq data that has been scaled.
     """
-    df1.T
-    return ((df1.subtract(df1.mean(axis=1),axis=0)).div(df1.std(axis=1),axis=0)).T
+    df2 = df1.T
+    tmp = (df2.subtract(df2.mean(axis=1),axis=0)).div(df2.std(axis=1),axis=0)
+    return tmp.T
     #scaler = StandardScaler()
     #scaled_data = scaler.fit_transform(df1)
     #return scaled_data

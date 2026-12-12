@@ -409,10 +409,12 @@ def predict_labels(new_data, species='human', gene_id='ensembl', threshold=0, in
 
     projection = new_data.obsm["cc_Projection"]
     theta = new_data.obs["thetaPos"]
+    theta.to_csv('theta.csv')
 
     # 3. Calculate angular bins
     n_bins = 10
     tmp_df = angles_to_vonmises_bins(list(theta), n_bins=n_bins, kappa=4.0)
+    tmp_df.to_csv('tmp_df.csv')
     tmp_df.index = new_data.obs_names
     tmp_df_scaled = pd.DataFrame(_scale(tmp_df.T).T, index = prep_data.index, columns = ['bin_0','bin_1','bin_2','bin_3','bin_4','bin_5','bin_6','bin_7','bin_8','bin_9'])
     prep_data.to_csv('prep_data.csv')

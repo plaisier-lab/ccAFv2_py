@@ -367,7 +367,7 @@ def _prep_predict_data(data_scanpy, genes):
         raise RuntimeError('Check species and gene_id, because there is no overlap between input genes and classifier genes!')
 
 # Predict labels
-def predict_labels(new_data, species='human', gene_id='ensembl', threshold=0, include_g0=False, genes_all=_genes_all, classes=_classes, u5_ref = _u5_ref, rownames_u5_ref = _rownames_u5_ref):
+def predict_labels(new_data, species='human', gene_id='ensembl', threshold=0, include_g0=False, genes_all=_genes_all, classes=_classes, u5_ref = _u5_ref, rownames_u5_ref = _rownames_u5_ref, debug = False):
     """
     predict_new_data takes in a pandas dataframe and the trained ccAFv2 model.
 
@@ -376,13 +376,13 @@ def predict_labels(new_data, species='human', gene_id='ensembl', threshold=0, in
     new_data : annData object
          New scRNA-seq dataset to be classified.
     species: string
-         Species of the cells to be classified, currently supports 'human' and 'mouse'.
+         Species of the cells to be classified, currently supports 'human' and 'mouse', default = 'human'.
     gene_id: string
-         Gene IDs for the scRNA-seq dataset, currently supports 'ensembl' and 'symbol'.
+         Gene IDs for the scRNA-seq dataset, currently supports 'ensembl' and 'symbol', default = 'ensembl'.
     threshold : float
-        The threshold for likelihoods from the neural network classifier model.
+        The threshold for likelihoods from the neural network classifier model, default = 0.
     include_g0 : bool
-        Whether or not to provide G0, G1, and Late G1 or to collapse them into a G0/G1 state. Best practice is to set to True if not applying to neuroepithelial derived cells.
+        Whether or not to provide G0, G1, and Late G1 or to collapse them into a G0/G1 state. Best practice is to set to True if not applying to neuroepithelial derived cells, default = False.
 
     Returns
     -------
@@ -412,7 +412,6 @@ def predict_labels(new_data, species='human', gene_id='ensembl', threshold=0, in
 
     projection = new_data.obsm["cc_Projection"]
     theta = new_data.obs["thetaPos"]
-    theta.to_csv('theta.csv')
 
     # 3. Calculate angular bins
     n_bins = 10
@@ -420,14 +419,17 @@ def predict_labels(new_data, species='human', gene_id='ensembl', threshold=0, in
     tmp_df.to_csv('tmp_df.csv')
     tmp_df.index = new_data.obs_names
     tmp_df_scaled = pd.DataFrame(_scale(tmp_df), index = prep_data.index, columns = ['bin_0','bin_1','bin_2','bin_3','bin_4','bin_5','bin_6','bin_7','bin_8','bin_9'])
-    prep_data.to_csv('prep_data.csv')
-    tmp_df_scaled.to_csv('tmp_df_scaled.csv')
     prep_data_angBins = pd.concat([prep_data, tmp_df_scaled], axis=1)
 
 
     ## Predict probabilities for each class using classifier
     probs_df = _predict_classes(prep_data_angBins, classes = classes)
-    probs_df.to_csv('probs_df.csv')
+
+    if debug:
+        theta.to_csv('theta.csv')
+        prep_data.to_csv('prep_data.csv')
+        tmp_df_scaled.to_csv('tmp_df_scaled.csv')
+        probs_df.to_csv('probs_df.csv')
 
     print('  Choosing cell cycle state...')
 

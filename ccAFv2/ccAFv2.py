@@ -85,10 +85,10 @@ def _scale(df1):
     pd.DataFrame
         DataFrame of scRNA-seq data that has been scaled.
     """
-    #return (df1.subtract(df1.mean(axis=1),axis=0)).div(df1.std(axis=1),axis=0)
-    scaler = StandardScaler()
-    scaled_data = scaler.fit_transform(df1)
-    return scaled_data
+    return (df1.subtract(df1.mean(axis=1),axis=0)).div(df1.std(axis=1),axis=0)
+    #scaler = StandardScaler()
+    #scaled_data = scaler.fit_transform(df1)
+    #return scaled_data
 
 
 # Integrate probability from von Mises distrubiton into equally spaced angular bins

@@ -20,7 +20,7 @@
 
 # Run this file to test ccAFv2 installation and scanpy functions
 
-# pip install --force-reinstall git+https://github.com/plaisier-lab/ccAFv2_py.git 
+# pip install --force-reinstall git+https://github.com/plaisier-lab/ccAFv2_py.git
 
 ##########################################
 ## Load Python packages for classifiers ##
@@ -42,18 +42,18 @@ def _getHDF5str(str_array):
 
 def _getHDF5Data(hdf5Obj):
     """
-    Recursively load data from HDF5 file.  
+    Recursively load data from HDF5 file.
     """
     d = {}
     for key, item in hdf5Obj.items():
- 
+
         if   isinstance(item, h5py.Dataset):
             if item.dtype == 'S10':
                 d[key] = _getHDF5str(item[()])
-            else: 
-              
+            else:
+
                 d[key] = item[()]
-          
+
         elif isinstance(item, h5py.Group):
             d[key] = _getHDF5Data(item)
 
@@ -63,15 +63,15 @@ def loadData(filename):
 
     """
     Load data from HDF5 file into a python Dictionary
-    This function will attempt to load MATLAB *.mat files based on thier 
+    This function will attempt to load MATLAB *.mat files based on thier
     file names.
-    There maybe problems with the dictionary returned in that it may need 
+    There maybe problems with the dictionary returned in that it may need
     to be squeezed.
     """
     d = {}
     with h5py.File(filename, 'r') as hdf5Obj:
         d =  _getHDF5Data(hdf5Obj)
-        
+
     return d
 
 if __name__ == "__main__":
@@ -95,14 +95,14 @@ if __name__ == "__main__":
     inp_data_path =  cwdir / "R_ccAFv2_inp.hdf5"
     inp_data = loadData(inp_data_path)
 
- 
+
     print('Running model...')
     # run the loop.  Hey who knew by default hdf5 files were C_contiguous
     oup_test = np.zeros(oup_data['U5'].shape, dtype = 'float32')
     for ind in range(inp_data['U5'].shape[0]):
-        
+
         oup_test[ind,:] = ccAFv2.run_model(inp_data['U5'][ind,:].reshape(1,861))
-    
+
     print('Calculating model difference in predictions...')
     predict_delta = oup_data['U5']-oup_test
 
@@ -156,6 +156,20 @@ import scanpy as sc
 
 data_path = '/files/ccAFv2_py/data/W8-1_normalized_ensembl.h5ad'
 pcw8_adata = sc.read_h5ad(data_path)
-pcw8_adata = ccAFv2.predict_labels(pcw8_adata)
+pcw8_adata.obs['ccAFv2_orig'] = pcw8_adata.obs['ccAFv2']
+pcw8_ccAFv2 = ccAFv2.predict_labels(pcw8_adata, include_g0=True)
+pcw8_ccAFv2.obs.to_csv('/files/ccAFv2_py/ccAFv2_py_11_18_2026.csv')
+
+#data_path = '/files/ccAFv2_py/data/U5_normalized_ensembl.h5ad'
+#u5_adata = sc.read_h5ad(data_path)
+## TODO: Need to load up as CSV file
+#u5_adata.obs['ccAFv2_orig'] = u5_adata.obs['ccAFv2']
+u5_ccAFv2 = ccAFv2.predict_labels(u5_adata, include_g0=True)
+u5_ccAFv2.obs.to_csv('/files/ccAFv2_py/u5_ccAFv2_py_11_18_2026.csv')
+
+
+adata = sc.read_csv("/files/ccAFv2_py/data/training_data_U5_7_28_2026.csv", first_column_names=True).T
+u5_ccAFv2 = ccAFv2.predict_labels(adata, include_g0=True)
+u5_ccAFv2.obs.to_csv('/files/ccAFv2_py/u5_ccAFv2_py_training_data_11_19_2026.csv')
 
 

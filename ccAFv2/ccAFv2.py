@@ -85,7 +85,10 @@ def _scale(df1):
     pd.DataFrame
         DataFrame of scRNA-seq data that has been scaled.
     """
-    return (df1.subtract(df1.mean(axis=1),axis=0)).div(df1.std(axis=1),axis=0)
+    #return (df1.subtract(df1.mean(axis=1),axis=0)).div(df1.std(axis=1),axis=0)
+    scaler = StandardScaler()
+    scaled_data = scaler.fit_transform(df1)
+    return scaled_data
 
 
 # Integrate probability from von Mises distrubiton into equally spaced angular bins
@@ -148,7 +151,7 @@ def project_cycle_from_matrix(expr, ref_m, center_pc1=0, center_pc2=0):
     Returns
     -------
     dict
-        'projection': cells × components DataFrame.
+        'projection': cells by components DataFrame.
         'position': Series containing each cell's angle in radians.
     """
     if not expr.index.is_unique or not ref_m.index.is_unique:

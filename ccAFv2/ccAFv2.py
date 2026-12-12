@@ -414,12 +414,15 @@ def predict_labels(new_data, species='human', gene_id='ensembl', threshold=0, in
     n_bins = 10
     tmp_df = angles_to_vonmises_bins(list(theta), n_bins=n_bins, kappa=4.0)
     tmp_df.index = new_data.obs_names
-    tmp_df_scaled = _scale(tmp_df.T).T
+    tmp_df_scaled = pd.DataFrame(_scale(tmp_df.T).T, index = ['bin_0','bin_1','bin_2','bin_3','bin_4','bin_5','bin_6','bin_7','bin_8','bin_9','bin_10'], columns = prep_data.columns)
+    prep_data.to_csv('prep_data.csv')
+    tmp_df_scaled.to_csv('tmp_df_scaled.csv')
     prep_data_angBins = pd.concat([prep_data, tmp_df_scaled], axis=1)
 
 
     ## Predict probabilities for each class using classifier
     probs_df = _predict_classes(prep_data_angBins, classes = classes)
+    probs_df.to_csv('probs_df.csv')
 
     print('  Choosing cell cycle state...')
 

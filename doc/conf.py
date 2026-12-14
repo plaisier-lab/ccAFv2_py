@@ -21,6 +21,9 @@ autodoc2_packages = [
         '../ccAFv2'
         ]
 
+autodoc2_module_all_regexes = [r"ccAFv2"]
+autodoc2_hidden_regexes = [r"ccAFv2\.ccAFv2"]
+
 templates_path = ['_templates']
 exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
 

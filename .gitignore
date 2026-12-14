@@ -159,3 +159,8 @@ figures/
 *.swp
 *.swo
 *~
+
+.DS_Store
+Icon
+
+tests/data/

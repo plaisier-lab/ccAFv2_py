@@ -22,7 +22,7 @@ autodoc2_packages = [
         ]
 
 autodoc2_module_all_regexes = [r"ccAFv2"]
-autodoc2_hidden_regexes = [r"ccAFv2\.ccAFv2"]
+#autodoc2_hidden_regexes = [r"ccAFv2\.ccAFv2"]
 autodoc2_hidden_objects = {"private", "dunder", "inherited"}
 
 templates_path = ['_templates']

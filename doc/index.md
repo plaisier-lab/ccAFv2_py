@@ -7,5 +7,6 @@ documentation.
 ```{toctree}
 :maxdepth: 2
 :caption: Contents:
+
+apidocs/index
 ```
-aplidocs/index

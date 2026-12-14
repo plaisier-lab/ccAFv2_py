@@ -6,10 +6,10 @@
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
-project = 'Example'
-copyright = 'workshop participant'
-author = 'workshop participant'
-release = '0.1'
+project = 'ccAFv2'
+copyright = 'Christopher Plaisier'
+author = 'Christopher Plaisier'
+release = '2.0'
 
 
 # -- General configuration ---------------------------------------------------
@@ -23,6 +23,7 @@ autodoc2_packages = [
 
 autodoc2_module_all_regexes = [r"ccAFv2"]
 autodoc2_hidden_regexes = [r"ccAFv2\.ccAFv2"]
+autodoc2_hidden_objects = {"private", "dunder", "inherited"}
 
 templates_path = ['_templates']
 exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']

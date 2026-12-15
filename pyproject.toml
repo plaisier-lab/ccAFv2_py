@@ -19,7 +19,7 @@
 
 [project]
 name = "ccAFv2"
-version = "2.1.0"
+version = "2.1.1"
 authors = [{name = "Chris Plaisier", email = "plaisier@asu.edu"}]
 description = "Classify scRNA-seq profiling with highly resolved cell cycle phases."
 readme = "README.md"

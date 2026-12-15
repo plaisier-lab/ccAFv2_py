@@ -532,7 +532,7 @@ def plot_circ_manifold(adata,
     centers = (edges[:-1] + edges[1:]) / 2
 
     # Prepare a color mapping dictionary
-    ccAFv2_colors = {"Nerual G0": "#d9a428",
+    ccAFv2_colors = {"Neural G0": "#d9a428",
                      "G0/G1": "#FF6600",
                         "G1": "#f37f73",
                    "Late G1": "#1fb1a9",

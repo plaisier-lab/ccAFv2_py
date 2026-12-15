@@ -60,9 +60,20 @@ u5_ccAFv2.obs.to_csv('/files/ccAFv2_py/u5_adata_ccAFv2_py_12_12_2026.csv')
 
 
 ## Analyze human NSCs 8 post conception weeks
-#data_path = '/files/ccAFv2_py/data/W8-1_normalized_ensembl.h5ad'
-#pcw8_adata = sc.read_h5ad(data_path)
-#pcw8_adata.obs['ccAFv2_orig'] = pcw8_adata.obs['ccAFv2']
-#pcw8_ccAFv2 = ccAFv2.predict_labels(pcw8_adata, include_g0=True)
-#pcw8_ccAFv2.obs.to_csv('/files/ccAFv2_py/ccAFv2_py_11_18_2026.csv')
+data_path = '/files/ccAFv2_py/data/W8-1_normalized_ensembl.h5ad'
+pcw8_adata = sc.read_h5ad(data_path)
+pcw8_adata.obs['ccAFv2_orig'] = pcw8_adata.obs['ccAFv2']
+pcw8_ccAFv2 = ccAFv2.predict_labels(pcw8_adata, include_g0=True)
+pcw8_ccAFv2.obs.to_csv('/files/ccAFv2_py/ccAFv2_py_11_18_2026.csv')
 
+# Run UMAP of U5 hNSCs
+sc.pp.highly_variable_genes(pcw8_ccAFv2, n_top_genes=2000)
+sc.tl.pca(pcw8_ccAFv2)
+sc.pp.neighbors(pcw8_ccAFv2)
+sc.tl.umap(pcw8_ccAFv2)
+
+# Prepare a color mapping dictionary
+cmap1 = {"Neural G0": "#d9a428", "G1": "#f37f73", "Late G1": "#1fb1a9",  "S": "#8571b2", "S/G2": "#db7092", "G2/M": "#3db270" ,"M/Early G1": "#6d90ca",  "Unknown": "#d3d3d3"}
+
+# Plot UMAP of U5 hNSCs
+sc.pl.umap(pcw8_ccAFv2, color=['ccAFv2'], palette=cmap1, save='/files/ccAFv2_py/ccAFv2_UMAP_PCW8.pdf')

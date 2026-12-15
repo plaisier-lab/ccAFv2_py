@@ -49,6 +49,7 @@ import scanpy as sc
 ## This uses the exact normalization the R version uses (SCTransform, and was used to train the model
 adata = sc.read_csv("/files/ccAFv2_py/data/training_data_U5_7_28_2026.csv", first_column_names=True).T
 u5_ccAFv2 = ccAFv2.predict_labels(adata, include_g0=True)
+ccAFv2.plot_circ_manifold(u5_ccAFv2, 10, '/files/ccAFv2_py/circ_PCW8_hNSC.pdf')
 u5_ccAFv2.obs.to_csv('/files/ccAFv2_py/u5_ccAFv2_py_training_data_11_19_2026.csv')
 
 
@@ -56,7 +57,7 @@ u5_ccAFv2.obs.to_csv('/files/ccAFv2_py/u5_ccAFv2_py_training_data_11_19_2026.csv
 data_path = '/files/ccAFv2_py/data/U5_normalized_ensembl_all_genes.h5ad'
 u5_adata = sc.read_h5ad(data_path)
 u5_ccAFv2 = ccAFv2.predict_labels(u5_adata, include_g0=True)
-ccAFv2.plot_circ_manifold(u5_ccAFv2, '/files/ccAFv2_py/circ_PCW8_hNSC.pdf')
+ccAFv2.plot_circ_manifold(u5_ccAFv2, 10, '/files/ccAFv2_py/circ_U5_hNSC.pdf')
 u5_ccAFv2.obs.to_csv('/files/ccAFv2_py/u5_adata_ccAFv2_py_12_12_2026.csv')
 
 

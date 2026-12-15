@@ -1,17 +1,19 @@
-# Tutorials: Classifying human nerual stems cells at 8 post conception weeks
+# Tutorials
 
-## Input for classification
+## Classifying human nerual stems cells at 8 post conception weeks
+
+### Input for classification
 
 It is expected that the input for the ccAFv2 classifier will be a scanpy AnnData object that has been thorougly quality controlled. Is is preferred that the data in the object be SCTransformed; however, the standard approach for normalization only applies to the highly variable genes. This can exclude genes needed for the accurate classification of the cell cycle. During the running of the ccAFv2 classifier it will tell you how many genes overlap with the classifier marker genes.
 
-## Test data
+### Test data
 
 The human neural stem cells (hNSCs) from a human fetus 8 post-conception weeks (PCW8) [(Zeng et al., 2023)](https://pubmed-ncbi-nlm-nih-gov.ezproxy1.lib.asu.edu/37192616/) is available for use as a testing dataset:
 - [PCW8 hNSCs h5ad file](https://zenodo.org/records/10968634/files/W8-1_normalized_ensembl.h5ad?download=1)
 
 Download this file and place it into the directory in which you wish to run the ccAFv2 tutorial below. This data has been QC'd and normalized using SCTransform in Seurat following our best practices [here](https://github.com/plaisier-lab/ccafv2_R/blob/main/README.md#input-for-classification).
 
-## Cell cycle classification
+### Cell cycle classification
 
 Classification is as easy as two lines that can be added to any Seurat workflow. First the library must be loaded and then the PredictCellCycle function is run:
 
@@ -55,7 +57,7 @@ ccAFv2.predict_labels(scanpy_obj,
 - **species**: from which species did the samples originate, either 'human' or 'mouse', defaults to 'human'
 - **gene_id**: what type of gene ID is used, either 'ensembl' or 'symbol', defaults to 'ensembl'
 
-## Cell cycle classification results
+### Cell cycle classification results
 
 The results of the cell cycle classification are stored in the obs Pandas DataFrame as both calibrated likelihoods for each cell cycle state and the final celly cycle state call for every cell. Which looks like:
 
@@ -98,11 +100,11 @@ Categories (8, str): ['Neural G0' < 'G1' < 'Late G1' < 'S' < 'S/G2' < 'G2/M' <
                       'M/Early G1' < 'Unknown']
 ```
 
-## Plotting cell cycle states
+### Plotting cell cycle states
 
 We provide plotting functions that colorize the cell cycle states in the way used in our manuscripts. We strongly suggest using these functions when plotting if possible.
 
-### Plotting a UMAP with cell cycle states
+#### Plotting a UMAP with cell cycle states
 
 Plotting cells using their first two dimensions from a dimensionality reduction method (e.g., PCA, tSNE, or UMAP) is a common way to represent single cell or nuclei RNA-seq data. Below we provide code to plot the cells colorized based on their called cell cycle state.
 
@@ -115,7 +117,7 @@ In the figures folder you will find the PDF 'umapccAFv2_UMAP_PCW8.pdf'. Below is
 
 ![UMAP DimPlot colorized with ccAFv2 cell cycle states](https://github.com/plaisier-lab/ccAFv2_py/blob/main/doc/figs/ccAFv2_UMAP_PCW8.jpg?raw=true)
 
-### Plotting the cell cycle staets on a unit circle
+#### Plotting the cell cycle states on a unit circle
 
 Plotting cells using their theta position allows us to see where a cell would map on the unit circle. Below we provide code to plot the cells colorized based on their called cell cycle state.
 
@@ -124,6 +126,6 @@ Plotting cells using their theta position allows us to see where a cell would ma
 ccAFv2.plot_circ_manifold(pcw8_ccAFv2, 10, 'circ_PCW8_hNSC.pdf')
 ```
 
-In the folder you specify you will find the PDF 'circ_PCW8_hNSC.pdf'. Below is the circiular manifold for the hNSCs from a human fetus 8 weeks post-conception colorized using the cell cycle states. The expected pattern of cell cycle phases is observed and looks very similar to the cells from U5 hNSCs.
+In the folder specified you will find the PDF file, e.g., in this case 'circ_PCW8_hNSC.pdf'. Below is the circiular manifold for the hNSCs from a human fetus 8 weeks post-conception colorized using the cell cycle states. The expected pattern of cell cycle phases looks very similar to the pattern observed from U5 hNSCs.
 
 ![Circular manifold plot colorized with ccAFv2 cell cycle states](https://github.com/plaisier-lab/ccAFv2_py/blob/main/doc/figs/circ_PCW8_hNSC.jpg?raw=true)

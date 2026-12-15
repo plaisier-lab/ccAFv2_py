@@ -567,7 +567,7 @@ def plot_circ_manifold(adata,
             print(class_name2)
 
             label_radius = (10-ordered[class_name])/10
-            angles = np.array(meta_data.loc[meta_data['ccAFv2']==class_name2, 'theta'])
+            angles = np.array(meta_data.loc[meta_data['ccAFv2']==class_name2, 'thetaPos'])
             df = pd.DataFrame({'angle': angles})
             # count duplicates within each angle
             df['rank'] = df.round(1).groupby('angle').cumcount()

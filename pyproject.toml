@@ -30,6 +30,7 @@ classifiers=[
     "Topic :: Scientific/Engineering :: Medical Science Apps.",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
 ]
 dependencies = ['numpy', 'h5py', 'scipy', 'scikit-learn', 'scanpy']
 [project.urls]

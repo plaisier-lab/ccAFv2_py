@@ -531,8 +531,17 @@ def plot_circ_manifold(adata,
     edges = np.linspace(0, 2*np.pi, int(n_bins) + 1)
     centers = (edges[:-1] + edges[1:]) / 2
 
-    ccAFv2_colors['Neural G0'] = ccAFv2_colors['G0']
-    ordered = {'G0':0,'G1':1,'Late G1':2,'S':3,'S/G2':4,'G2/M':5, 'M/Early G1':6}
+    # Prepare a color mapping dictionary
+    ccAFv2_colors = {"Nerual G0": "#d9a428",
+                     "G0/G1": "#FF6600",
+                        "G1": "#f37f73",
+                   "Late G1": "#1fb1a9",
+                         "S": "#8571b2",
+                      "S/G2": "#db7092",
+                      "G2/M": "#3db270",
+                "M/Early G1": "#6d90ca",
+                   "Unknown": "#d3d3d3"}
+    ordered = {'Neural G0':0,'G1':1,'Late G1':2,'S':3,'S/G2':4,'G2/M':5, 'M/Early G1':6}
 
     meta_data = adata.obs
 

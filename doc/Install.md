@@ -3,7 +3,7 @@
 ## Dependencies
 
 The **ccAFv2** underlying weights and neural network model has been compiled into C code to remove the dependency on installing PyTorch deep learning tool to run the classifier. However, this means that installation requires a C compiler. You can install a C compiler for your operating system using:
-- **Linux** - `sudo apt install build-essential python3-dev' (Debian/Ubuntu) or 'sudo dnf install gcc python3-devel`
+- **Linux** - `sudo apt install build-essential python3-dev` (Debian/Ubuntu) or `sudo dnf install gcc python3-devel`
 - **macOS** - `xcode-select --install`
 - **Windows** - [Microsoft C++ Build Tools] ("Desktop development with C++")
 

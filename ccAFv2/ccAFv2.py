@@ -528,7 +528,7 @@ def plot_circ_manifold(adata,
     Saves that figure
     """
 
-    edges = np.linspace(0, 2*np.pi, n_bins + 1)
+    edges = np.linspace(0, 2*np.pi, int(n_bins) + 1)
     centers = (edges[:-1] + edges[1:]) / 2
 
     ccAFv2_colors['Neural G0'] = ccAFv2_colors['G0']

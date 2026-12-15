@@ -1,4 +1,4 @@
-# Classifying single cell or nuclei RNA-seq
+# Tutorials: Classifying human nerual stems cells at 8 post conception weeks
 
 ## Input for classification
 
@@ -6,7 +6,7 @@ It is expected that the input for the ccAFv2 classifier will be a scanpy AnnData
 
 ## Test data
 
-The human neural stem cells (hNSCs) from a human fetus 8 weeks post-conception (PCW8) [(Zeng et al., 2023)](https://pubmed-ncbi-nlm-nih-gov.ezproxy1.lib.asu.edu/37192616/) is available for use as a testing dataset:
+The human neural stem cells (hNSCs) from a human fetus 8 post-conception weeks (PCW8) [(Zeng et al., 2023)](https://pubmed-ncbi-nlm-nih-gov.ezproxy1.lib.asu.edu/37192616/) is available for use as a testing dataset:
 - [PCW8 hNSCs h5ad file](https://zenodo.org/records/10968634/files/W8-1_normalized_ensembl.h5ad?download=1)
 
 Download this file and place it into the directory in which you wish to run the ccAFv2 tutorial below. This data has been QC'd and normalized using SCTransform in Seurat following our best practices [here](https://github.com/plaisier-lab/ccafv2_R/blob/main/README.md#input-for-classification).
@@ -42,7 +42,9 @@ Done.
 
 It is important to look at how many marker genes were present in the dataset. We found that when less than 689 marker genes (or 80%) were found in the dataset that this led significantly less accurate predictions.
 
-There are several options that can be passed to the PredictCellCycle function:
+The number of projection genes relates to the genes used to project the cells into the 10 bins of the unit circle. There are 500 genes in total, and again we want to keep that as high as possible.
+
+The `species` and `gene_id` format can be modified to predict datasets from either human or mouse, and with ensembl or gene symbols. The configuration desired is specified in the parameterization of the `predict_labels` function:
 
 ```python
 ccAFv2.predict_labels(scanpy_obj,

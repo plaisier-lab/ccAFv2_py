@@ -455,7 +455,6 @@ def predict_labels(new_data, species='human', gene_id='ensembl', threshold=0, in
 
 # Plot Umap of data using scanpy umap plot function
 def plot_UMAP(data_scnpy,
-              n_top_genes = 2000,
               show_figure = False,
               fig_save_path = None):
 
@@ -466,8 +465,6 @@ def plot_UMAP(data_scnpy,
     ----------
     data_scnpy : annData object
         New scRNA-seq dataset to be classified.
-    n_top_genes: int
-        The number of genes to consider for pca.
     show_figure: bool
         If False then returns an axis object, if True then shows plot and doesn't return axis object.
     fig_save_path: string or pathlib object
@@ -480,7 +477,6 @@ def plot_UMAP(data_scnpy,
     """
 
     # Run UMAP of U5 hNSCs
-    sc.pp.highly_variable_genes(data_scnpy, n_top_genes = n_top_genes)
     sc.tl.pca(data_scnpy)
     sc.pp.neighbors(data_scnpy)
     sc.tl.umap(data_scnpy)
@@ -564,7 +560,6 @@ def plot_circ_manifold(adata,
                 class_name2 = 'Neural G0'
             else:
                 class_name2 = class_name
-            print(class_name2)
 
             label_radius = (10-ordered[class_name])/10
             angles = np.array(meta_data.loc[meta_data['ccAFv2']==class_name2, 'thetaPos'])

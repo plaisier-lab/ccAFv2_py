@@ -104,22 +104,26 @@ We provide plotting functions that colorize the cell cycle states in the way use
 
 ### Plotting a UMAP with cell cycle states
 
-Plotting cells using ther first two dimensions from a dimensionality reduction method (e.g., PCA, tSNE, or UMAP) is a common way to represent single cell or nuclei RNA-seq data. Below we provide code to plot the cells colorized based on their called cell cycle state.
+Plotting cells using their first two dimensions from a dimensionality reduction method (e.g., PCA, tSNE, or UMAP) is a common way to represent single cell or nuclei RNA-seq data. Below we provide code to plot the cells colorized based on their called cell cycle state.
 
 ```python
-# Run UMAP of U5 hNSCs
-sc.pp.highly_variable_genes(pcw8_ccAFv2, n_top_genes=2000)
-sc.tl.pca(pcw8_ccAFv2)
-sc.pp.neighbors(pcw8_ccAFv2)
-sc.tl.umap(pcw8_ccAFv2)
-
-# Prepare a color mapping dictionary
-cmap1 = {"Neural G0": "#d9a428", "G1": "#f37f73", "Late G1": "#1fb1a9",  "S": "#8571b2", "S/G2": "#db7092", "G2/M": "#3db270" ,"M/Early G1": "#6d90ca",  "Unknown": "#d3d3d3"}
-
 # Plot UMAP of U5 hNSCs
-sc.pl.umap(pcw8_ccAFv2, color=['ccAFv2'], palette=cmap1, save='ccAFv2_UMAP_PCW8.pdf')
+ccAFv2.plot_UMAP(pcw8_ccAFv2, fig_save_path='ccAFv2_UMAP_PCW8.pdf')
 ```
 
 In the figures folder you will find the PDF 'umapccAFv2_UMAP_PCW8.pdf'. Below is the UMAP for the hNSCs from a human fetus 8 weeks post-conception colorized using the cell cycle states. The expected flow of the cell cycle states can be seen in the UMAP.
 
 ![UMAP DimPlot colorized with ccAFv2 cell cycle states](https://github.com/plaisier-lab/ccAFv2_py/blob/main/doc/figs/ccAFv2_UMAP_PCW8.jpg?raw=true)
+
+### Plotting the cell cycle staets on a unit circle
+
+Plotting cells using their theta position allows us to see where a cell would map on the unit circle. Below we provide code to plot the cells colorized based on their called cell cycle state.
+
+```python
+# Plot cells on unit circle colorized by ccAFv2 calls
+ccAFv2.plot_circ_manifold(pcw8_ccAFv2, 10, 'circ_PCW8_hNSC.pdf')
+```
+
+In the folder you specify you will find the PDF 'circ_PCW8_hNSC.pdf'. Below is the circiular manifold for the hNSCs from a human fetus 8 weeks post-conception colorized using the cell cycle states. The expected pattern of cell cycle phases is observed and looks very similar to the cells from U5 hNSCs.
+
+![Circular manifold plot colorized with ccAFv2 cell cycle states](https://github.com/plaisier-lab/ccAFv2_py/blob/main/doc/figs/circ_PCW8_hNSC.jpg?raw=true)

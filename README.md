@@ -8,22 +8,6 @@ This repository is for the Python package for the cell cycle classifier ccAFv2. 
 
 Installation descriptions are given below, for the API, tutorials, and more details please take a look at our documenation:  [https://plaisier-lab.github.io/ccafv2_py/](https://plaisier-lab.github.io/ccafv2_py/)
 
-## Table of Contents
-
-- [Install](#install)
-    - [Requirements](#requirements)
-        - [Dependencies](#dependencies)
-        - [Docker image](#docker-image)
-    - [Installing ccAFv2](#installing-ccafv2)
-- [Classifying single cell or nuclei RNA-seq](#classifying-single-cell-or-nuclei-rna-seq)
-    - [Input for classification](#input-for-classification)
-    - [Test data](#test-data)
-    - [Cell cycle classification](#cell-cycle-classification)
-    - [Plotting cell cycle states](#plotting-cell-cycle-states)
-        - [Plotting a UMAP with cell cycle states](#plotting-a-umap-with-cell-cycle-states)
-- [Maintainers](#maintainers)
-- [Contributing](#contributing)
-
 ## Install
 
 ### Dependencies

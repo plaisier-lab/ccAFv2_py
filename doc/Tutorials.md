@@ -1,37 +1,37 @@
 # Tutorials
 
-## Classifying human nerual stems cells at 8 post conception weeks
+## Classifying human neural stem cells at 8 post-conception weeks
 
 ### Input for classification
 
-It is expected that the input for the ccAFv2 classifier will be a scanpy AnnData object that has been thorougly quality controlled. Is is preferred that the data in the object be SCTransformed; however, the standard approach for normalization only applies to the highly variable genes. This can exclude genes needed for the accurate classification of the cell cycle. During the running of the ccAFv2 classifier it will tell you how many genes overlap with the classifier marker genes.
+ccAFv2 expects a scanpy AnnData object that has been thoroughly quality controlled. We recommend normalizing the data with SCTransform. Be aware that normalization approaches that keep only highly variable genes can drop genes the classifier needs. When ccAFv2 runs, it reports how many of its marker genes are present in your data.
 
 ### Test data
 
-The human neural stem cells (hNSCs) from a human fetus 8 post-conception weeks (PCW8) [(Zeng et al., 2023)](https://pubmed-ncbi-nlm-nih-gov.ezproxy1.lib.asu.edu/37192616/) is available for use as a testing dataset:
+Human neural stem cells (hNSCs) from a fetus at 8 post-conception weeks (PCW8) [(Zeng et al., 2023)](https://pubmed.ncbi.nlm.nih.gov/37192616/) are available as a test dataset:
 - [PCW8 hNSCs h5ad file](https://zenodo.org/records/10968634/files/W8-1_normalized_ensembl.h5ad?download=1)
 
-Download this file and place it into the directory in which you wish to run the ccAFv2 tutorial below. This data has been QC'd and normalized using SCTransform in Seurat following our best practices [here](https://github.com/plaisier-lab/ccafv2_R/blob/main/README.md#input-for-classification).
+Download this file and place it in the directory where you will run the tutorial below. The data have been quality controlled and normalized with SCTransform in Seurat, following [our best practices](https://github.com/plaisier-lab/ccafv2_R/blob/main/README.md#input-for-classification).
 
 ### Cell cycle classification
 
-Classification is as easy as two lines that can be added to any Seurat workflow. First the library must be loaded and then the PredictCellCycle function is run:
+Classification takes just two lines that you can add to any scanpy workflow: import the package, then run the `predict_labels` function:
 
 ```python
 # Load packages
-import pandas as pd
 import scanpy as sc
 import ccAFv2
 
-# Load up test dataset
-pwc8_scdata = sc.io.read_h5ad('W8-1_normalized_ensembl.h5ad')
+# Load the test dataset
+pcw8_ccAFv2 = sc.read_h5ad('W8-1_normalized_ensembl.h5ad')
 
-# Run ccAFv2 to predict cell labels
-pcw8_scdata = ccAFv2.predict_labels(pwc8_scdata , species='human', gene_id='ensembl')
+# Run ccAFv2 to predict cell cycle states
+pcw8_ccAFv2 = ccAFv2.predict_labels(pcw8_ccAFv2, species='human', gene_id='ensembl', include_g0=True)
 ```
-When the classifier is running it should look something like this:
 
-```python
+While the classifier runs, the output should look something like this:
+
+```text
 Running ccAFv2:
     Preparing data for classification...
     Marker genes present in this dataset: 845
@@ -42,24 +42,28 @@ Running ccAFv2:
 Done.
 ```
 
-It is important to look at how many marker genes were present in the dataset. We found that when less than 689 marker genes (or 80%) were found in the dataset that this led significantly less accurate predictions.
+Check how many marker genes were found in your dataset. We found that when fewer than 689 marker genes (80%) were present, predictions were significantly less accurate.
 
-The number of projection genes relates to the genes used to project the cells into the 10 bins of the unit circle. There are 500 genes in total, and again we want to keep that as high as possible.
+The projection genes are used to place cells into the 10 bins of the unit circle. There are 500 projection genes in total, and again, the more that are present, the better.
 
-The `species` and `gene_id` format can be modified to predict datasets from either human or mouse, and with ensembl or gene symbols. The configuration desired is specified in the parameterization of the `predict_labels` function:
+You can set the species and gene ID type to classify human or mouse data that use Ensembl IDs or gene symbols. These options are parameters of the `predict_labels` function:
 
 ```python
-ccAFv2.predict_labels(scanpy_obj,
+ccAFv2.predict_labels(adata,
                       species='human',
-                      gene_id='ensembl')
+                      gene_id='ensembl',
+                      threshold=0,
+                      include_g0=False)
 ```
-- **scanpy_obj**: a scanpy object must be supplied to classify, no default
-- **species**: from which species did the samples originate, either 'human' or 'mouse', defaults to 'human'
-- **gene_id**: what type of gene ID is used, either 'ensembl' or 'symbol', defaults to 'ensembl'
+- **adata**: the scanpy AnnData object to classify (required).
+- **species**: the species the samples came from, either `'human'` or `'mouse'`. Default: `'human'`.
+- **gene_id**: the type of gene ID used, either `'ensembl'` or `'symbol'`. Default: `'ensembl'`.
+- **threshold**: the minimum likelihood required to call a state; cells below it are labeled `'Unknown'`. Default: `0`.
+- **include_g0**: if `True`, report Neural G0, G1, and Late G1 separately; if `False`, combine them into a single G0/G1 state. Default: `False`.
 
 ### Cell cycle classification results
 
-The results of the cell cycle classification are stored in the obs Pandas DataFrame as both calibrated likelihoods for each cell cycle state and the final celly cycle state call for every cell. Which looks like:
+The results are stored in the `.obs` pandas DataFrame: a likelihood for each cell cycle state and the final cell cycle state call for every cell. For example:
 
 ```python
 >>> pcw8_ccAFv2.obs
@@ -79,7 +83,7 @@ TTTGGTTGTGGACGAT-3-1-0-0-0      344598       W8-1         16  ...  5.779889e-08 
 [2562 rows x 32 columns]
 ```
 
-Or we can specifically request the ccAFv2 calls with the following:
+To see only the ccAFv2 calls:
 
 ```python
 >>> pcw8_ccAFv2.obs['ccAFv2']
@@ -102,30 +106,30 @@ Categories (8, str): ['Neural G0' < 'G1' < 'Late G1' < 'S' < 'S/G2' < 'G2/M' <
 
 ### Plotting cell cycle states
 
-We provide plotting functions that colorize the cell cycle states in the way used in our manuscripts. We strongly suggest using these functions when plotting if possible.
+We provide plotting functions that color the cell cycle states the same way as in our manuscripts. We strongly recommend using them where possible.
 
 #### Plotting a UMAP with cell cycle states
 
-Plotting cells using their first two dimensions from a dimensionality reduction method (e.g., PCA, tSNE, or UMAP) is a common way to represent single cell or nuclei RNA-seq data. Below we provide code to plot the cells colorized based on their called cell cycle state.
+A common way to display single-cell or single-nucleus RNA-seq data is to plot cells by the first two dimensions of a dimensionality reduction (e.g., PCA, t-SNE, or UMAP). The code below plots cells colored by their cell cycle state:
 
 ```python
-# Plot UMAP of U5 hNSCs
+# Plot UMAP of PCW8 hNSCs
 ccAFv2.plot_UMAP(pcw8_ccAFv2, fig_save_path='ccAFv2_UMAP_PCW8.pdf')
 ```
 
-In the figures folder you will find the PDF 'umapccAFv2_UMAP_PCW8.pdf'. Below is the UMAP for the hNSCs from a human fetus 8 weeks post-conception colorized using the cell cycle states. The expected flow of the cell cycle states can be seen in the UMAP.
+scanpy saves the plot as `figures/umapccAFv2_UMAP_PCW8.pdf`. Below is the UMAP of hNSCs from a human fetus at 8 post-conception weeks, colored by cell cycle state. The expected progression of cell cycle states is visible in the UMAP.
 
-![UMAP DimPlot colorized with ccAFv2 cell cycle states](https://github.com/plaisier-lab/ccAFv2_py/blob/main/doc/figs/ccAFv2_UMAP_PCW8.jpg?raw=true)
+![UMAP colored by ccAFv2 cell cycle states](https://github.com/plaisier-lab/ccAFv2_py/blob/main/doc/figs/ccAFv2_UMAP_PCW8.jpg?raw=true)
 
-#### Plotting the cell cycle states on a unit circle
+#### Plotting cell cycle states on a unit circle
 
-Plotting cells using their theta position allows us to see where a cell would map on the unit circle. Below we provide code to plot the cells colorized based on their called cell cycle state.
+Plotting cells by their theta position shows where each cell maps on the unit circle. The code below plots cells colored by their cell cycle state:
 
 ```python
-# Plot cells on unit circle colorized by ccAFv2 calls
-ccAFv2.plot_circ_manifold(pcw8_ccAFv2, 10, 'circ_PCW8_hNSC.pdf')
+# Plot cells on the unit circle, colored by ccAFv2 calls
+ccAFv2.plot_circ_manifold(pcw8_ccAFv2, fig_save_path='circ_PCW8_hNSC.pdf')
 ```
 
-In the folder specified you will find the PDF file, e.g., in this case 'circ_PCW8_hNSC.pdf'. Below is the circiular manifold for the hNSCs from a human fetus 8 weeks post-conception colorized using the cell cycle states. The expected pattern of cell cycle phases looks very similar to the pattern observed from U5 hNSCs.
+The plot is saved to the path you specify, in this case `circ_PCW8_hNSC.pdf`. Below is the circular manifold of hNSCs from a human fetus at 8 post-conception weeks, colored by cell cycle state. The pattern of cell cycle states closely resembles the pattern seen in U5 hNSCs.
 
-![Circular manifold plot colorized with ccAFv2 cell cycle states](https://github.com/plaisier-lab/ccAFv2_py/blob/main/doc/figs/circ_PCW8_hNSC.jpg?raw=true)
+![Circular manifold colored by ccAFv2 cell cycle states](https://github.com/plaisier-lab/ccAFv2_py/blob/main/doc/figs/circ_PCW8_hNSC.jpg?raw=true)

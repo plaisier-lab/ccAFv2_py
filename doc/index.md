@@ -7,6 +7,7 @@ This repository is for the Python package for the cell cycle classifier ccAFv2. 
 :caption: Contents:
 
 Install.md
+Classifying_the_Cell_Cycle.md
 
 apidocs/index
 ```

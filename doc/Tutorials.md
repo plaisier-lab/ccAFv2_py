@@ -24,7 +24,7 @@ import scanpy as sc
 import ccAFv2
 
 # Load up test dataset
-pwc8_scdata = sc.read_h5ad('W8-1_normalized_ensembl.h5ad')
+pwc8_scdata = sc.io.read_h5ad('W8-1_normalized_ensembl.h5ad')
 
 # Run ccAFv2 to predict cell labels
 pcw8_scdata = ccAFv2.predict_labels(pwc8_scdata , species='human', gene_id='ensembl')

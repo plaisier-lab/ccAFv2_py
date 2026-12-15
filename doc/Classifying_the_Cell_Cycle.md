@@ -112,7 +112,7 @@ sc.pp.neighbors(pcw8_ccAFv2)
 sc.tl.umap(pcw8_ccAFv2)
 
 # Prepare a color mapping dictionary
-cmap1 = {"": "#d9a428", "G1": "#f37f73", "Late G1": "#1fb1a9",  "S": "#8571b2", "S/G2": "#db7092", "G2/M": "#3db270" ,"M/Early G1": "#6d90ca",  "Unknown": "#d3d3d3"}
+cmap1 = {"Neural G0": "#d9a428", "G1": "#f37f73", "Late G1": "#1fb1a9",  "S": "#8571b2", "S/G2": "#db7092", "G2/M": "#3db270" ,"M/Early G1": "#6d90ca",  "Unknown": "#d3d3d3"}
 
 # Plot UMAP of U5 hNSCs
 sc.pl.umap(pcw8_ccAFv2, color=['ccAFv2'], palette=cmap1, save='ccAFv2_UMAP_PCW8.pdf')
@@ -120,4 +120,4 @@ sc.pl.umap(pcw8_ccAFv2, color=['ccAFv2'], palette=cmap1, save='ccAFv2_UMAP_PCW8.
 
 In the figures folder you will find the PDF 'umapccAFv2_UMAP_PCW8.pdf'. Below is the UMAP for the hNSCs from a human fetus 8 weeks post-conception colorized using the cell cycle states. The expected flow of the cell cycle states can be seen in the UMAP.
 
-![UMAP DimPlot colorized with ccAFv2 cell cycle states](https://github.com/plaisier-lab/ccAFv2_py/blob/main/figs/ccAFv2_UMAP_PCW8.png?raw=true)
+![UMAP DimPlot colorized with ccAFv2 cell cycle states](https://github.com/plaisier-lab/ccAFv2_py/blob/main/doc/figs/ccAFv2_UMAP_PCW8.jpg?raw=true)

@@ -1,5 +1,13 @@
 # ccAFv2: Cell cycle classifier for Python and scanpy
 
+**ccAFv2** is a high-resolution classifier for cell cycle state identification in single-cell RNA-seq (scRNA-seq) data. It was trained on human neural stem cells and classifies six distinct cell cycle states (G1, Late G1, S, S/G2, G2/M, and M/Early G1) along with a Neural G0 state (G0). ccAFv2 incorporates a tunable parameter to refine classification certainty and outperforms existing methods while supporting additional cell cycle states.
+
+Key Applications of ccAFv2:
+- Identify cell cycle states in diverse cell types and germ layers.
+- Classify cells, nuclei, and spatial transcriptomics data across species.
+- Regress cell cycle expression patterns to reveal biological signals.
+- Use as an [R package](https://github.com/plaisier-lab/ccAFv2_R) (Seurat integration) or [PyPI package](https://github.com/plaisier-lab/ccAFv2_py) (scanpy integration).
+
 This repository is for the Python package for the cell cycle classifier ccAFv2. The input for the ccAFv2 classifier is single cell, nuclei, or spatial RNA-seq data.  The features of this classifier are that it classifies six cell cycle states (G1, Late G1, S, S/G2, G2/M, and M/Early G1) and a quiescent-like G0 state, and it incorporates a tunable parameter to filter out less certain classifications. This package is implemented in Python so that it can be used in [scanpy](https://scanpy.readthedocs.io/en/stable/) analysis workflows. We provide examples of how to install, run ccAFv2 on scanpy objects (sc/snRNA-seq), and plot and use results.
 
 ```{toctree}

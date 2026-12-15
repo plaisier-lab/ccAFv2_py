@@ -508,6 +508,7 @@ def plot_UMAP(data_scnpy,
 
 # Plot circular manifold with cell cycle labels
 def plot_circ_manifold(adata,
+                       n_bins = 10,
                        fig_save_path = None):
     """
     Plot cells onto a unit circle
@@ -516,6 +517,8 @@ def plot_circ_manifold(adata,
     ----------
     data_scnpy : annData object
         New scRNA-seq dataset to be classified.
+    n_bins : int
+        Number of equal sized bins to chop the unit circle into, defaults to 10.
     fig_save_path: string or pathlib object
         Path of figure or image to save.  File type is infered from the file extension (pdf, jpg, png, etc)
 

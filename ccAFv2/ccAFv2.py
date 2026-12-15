@@ -497,7 +497,7 @@ def plot_UMAP(data_scnpy,
                    "Unknown": "#d3d3d3"}
 
     # Plot UMAP of U5 hNSCs
-    sc.pl.umap(data_scnpy, color=['ccAFv2'], palette=plot_cmap, show = show_figure, save=fig_save_path)
+    sc.pl.umap(data_scnpy, color=['ccAFv2'], palette=plot_cmap, show = show_figure).figure.savefig(fig_save_path)
 
     return None
 

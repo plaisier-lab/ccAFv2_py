@@ -14,9 +14,9 @@ apidocs/index
 
 ## Maintainers
 
-For issues or comments please contact:  [Chris Plaisier](mailto:plaisier@asu.edu)
+For issues or comments please contact:  [Christopher Plaisier, PhD](mailto:plaisier@asu.edu)
 
-And for other great packages from the Plaisier Lab please check here:  [@plaisier-lab](https://github.com/plaisier-lab).
+And for other scRNA-seq packages from the Plaisier Lab please check here:  [@plaisier-lab](https://github.com/plaisier-lab).
 
 ## Contributing
 

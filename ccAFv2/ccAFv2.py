@@ -531,7 +531,7 @@ def plot_circ_manifold(data_scnpy,
                    "Unknown": "#d3d3d3"}
     ordered = {'Neural G0':0,'G1':1,'Late G1':2,'S':3,'S/G2':4,'G2/M':5, 'M/Early G1':6}
 
-    meta_data = adata.obs
+    meta_data = data_scnpy.obs
 
     with PdfPages(fig_save_path) as pdf:
         fig1 = plt.figure(figsize=(6,6))

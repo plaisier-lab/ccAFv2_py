@@ -16,6 +16,7 @@ This is the documentation for the Python package, which runs ccAFv2 within [scan
 :maxdepth: 2
 :caption: Contents:
 
+About.md
 Install.md
 Tutorials.md
 

@@ -82,8 +82,7 @@ def _scale(df1):
 
     Returns
     -------
-    pd.DataFrame
-        DataFrame of scRNA-seq data that has been scaled.
+        pd.DataFrame: DataFrame of scRNA-seq data that has been scaled.
     """
     df2 = df1.T
     tmp = (df2.subtract(df2.mean(axis=1),axis=0)).div(df2.std(axis=1),axis=0)
@@ -111,9 +110,7 @@ def angles_to_vonmises_bins(angles, n_bins=10, kappa=4.0):
 
     Returns
     -------
-    pd.DataFrame
-        Rows correspond to input angles.
-        Columns are bin probabilities summing to 1.
+        pd.DataFrame: Rows correspond to input angles. Columns are bin probabilities summing to 1.
     """
     angles = np.asarray(angles) % (2 * np.pi)
 
@@ -152,9 +149,8 @@ def project_cycle_from_matrix(expr, ref_m, center_pc1=0, center_pc2=0):
 
     Returns
     -------
-    dict
-        'projection': cells by components DataFrame.
-        'position': Series containing each cell's angle in radians.
+        dict: 'projection': cells by components DataFrame.
+              'position': Series containing each cell's angle in radians.
     """
     if not expr.index.is_unique or not ref_m.index.is_unique:
         raise ValueError("Gene names must be unique in expr and ref_m.")
@@ -286,9 +282,9 @@ def _predict_classes(prep_data, classes = _classes):
 
     Returns
     -------
-    out_preds: flaot32 numpy array of probabilities
-        rows are the cell samples
-        columns are classifiers given by the order in ccAFv2_classes.txt
+        out_preds: flaot32 numpy array of probabilities
+            rows are the cell samples
+            columns are classifiers given by the order in ccAFv2_classes.txt
 
     """
     if prep_data.shape[1] != 871:
@@ -330,8 +326,7 @@ def _prep_predict_data(data_scanpy, genes):
 
     Returns
     -------
-    pd.Series
-        Series of labels for each single cell.
+        pd.Series: Series of labels for each single cell.
 
     """
     print('    Preparing data for classification...')
@@ -386,8 +381,7 @@ def predict_labels(new_data, species='human', gene_id='ensembl', threshold=0, in
 
     Returns
     -------
-    pd.Series
-        Series of labels for each single cell.
+        pd.Series: Series of labels for each single cell.
 
     """
     print('Running ccAFv2:')
@@ -472,8 +466,7 @@ def plot_UMAP(data_scnpy,
 
     Returns
     -------
-    Generates Matplotlib figure
-    Saves that figure
+        png, jpg, pdf: Figure of cells with ccAFv2 labels overlaid.
     """
 
     # Run UMAP of U5 hNSCs
@@ -503,7 +496,7 @@ def plot_UMAP(data_scnpy,
 
 
 # Plot circular manifold with cell cycle labels
-def plot_circ_manifold(adata,
+def plot_circ_manifold(data_scnpy,
                        n_bins = 10,
                        fig_save_path = None):
     """
@@ -512,7 +505,7 @@ def plot_circ_manifold(adata,
     Parameters
     ----------
     data_scnpy : annData object
-        New scRNA-seq dataset to be classified.
+        scRNA-seq dataset to be plotted.
     n_bins : int
         Number of equal sized bins to chop the unit circle into, defaults to 10.
     fig_save_path: string or pathlib object
@@ -520,8 +513,7 @@ def plot_circ_manifold(adata,
 
     Returns
     -------
-    Generates Matplotlib figure
-    Saves that figure
+        png, jpg, pdf: Figure of cells mapped onto circular manifold.
     """
 
     edges = np.linspace(0, 2*np.pi, int(n_bins) + 1)
@@ -607,4 +599,39 @@ def plot_circ_manifold(adata,
 
         pdf.savefig(fig1)
         plt.close()
+
+
+# Prepare expression module scores for regressing out the cell cycle
+def regress_out_cell_cycle(data_scnpy,
+                                      species = 'human',
+                                      gene_id = 'ensembl',
+                                      spatial = False,
+                                      genes_all = _genes_all):
+    """
+    Prepare expression module scores for regressing out the cell cycle
+
+    Parameters
+    ----------
+    data_scnpy : annData object
+        scRNA-seq dataset to be plotted. 
+    species : str
+        from which species did the samples originate, either 'human' or 'mouse', defaults to 'human'
+    gene_id : str
+        what type of gene ID is used, either 'ensembl' or 'symbol', defaults to 'ensembl'
+    spatial : bool
+        whether the data is spatial, defaults to FALSE
+
+    Returns
+    -------
+        adata: adata object that has the cell cycle regressed out.
+    """
+
+    # Iterate through all the clusters and generate a module score
+    for cluster in ['Neural G0','Late G1','S','S/G2','G2/M','M/EarlyG1']:
+        sc.tl.score_genes(data_scnpy, gene_list = _genes_all[_genes_all[,cluster]==1, paste(species,gene_id,sep='_')], score_name = clsuter+'_ModScore'
+    
+    # Regress out the cell cycle
+    sc.pp.regess_out(data_scnpy, [i+'_ModScore' for i in ['Neural G0','Late G1','S','S/G2','G2/M','M/EarlyG1']])
+
+    return(data_scnpy)
 

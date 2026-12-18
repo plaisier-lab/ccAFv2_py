@@ -1,0 +1,178 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Install &mdash; ccAFv2 2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=60dbed4a"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Tutorials" href="Tutorials.html" />
+    <link rel="prev" title="About ccAFv2" href="About.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            ccAFv2
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="About.html">About ccAFv2</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Install</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#dependencies">Dependencies</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#c-compiler">C compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#python-dependencies">Python dependencies</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#installing-ccafv2">Installing ccAFv2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#setting-up-a-docker-container">Setting up a Docker container</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="apidocs/index.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">ccAFv2</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Install</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/Install.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="install">
+<h1>Install<a class="headerlink" href="#install" title="Link to this heading"></a></h1>
+<section id="dependencies">
+<h2>Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading"></a></h2>
+<section id="c-compiler">
+<h3>C compiler<a class="headerlink" href="#c-compiler" title="Link to this heading"></a></h3>
+<p>The <strong>ccAFv2</strong> neural network and its weights have been compiled into C code, so you don’t need to install the PyTorch deep learning framework to run the classifier. As a result, installing from source requires a C compiler. You can install one for your operating system as follows:</p>
+<ul class="simple">
+<li><p><strong>Linux</strong>: <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">build-essential</span> <span class="pre">python3-dev</span></code> (Debian/Ubuntu) or <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">dnf</span> <span class="pre">install</span> <span class="pre">gcc</span> <span class="pre">python3-devel</span></code> (Fedora/RHEL)</p></li>
+<li><p><strong>macOS</strong>: <code class="docutils literal notranslate"><span class="pre">xcode-select</span> <span class="pre">--install</span></code></p></li>
+<li><p><strong>Windows</strong>: <a class="reference external" href="https://visualstudio.microsoft.com/visual-cpp-build-tools/">Microsoft C++ Build Tools</a> (select the “Desktop development with C++” workload)</p></li>
+</ul>
+</section>
+<section id="python-dependencies">
+<h3>Python dependencies<a class="headerlink" href="#python-dependencies" title="Link to this heading"></a></h3>
+<p>ccAFv2 requires Python 3.9 or later and the following six Python packages:</p>
+<ol class="arabic simple">
+<li><p><a class="reference external" href="https://numpy.org/">numpy</a> (<a class="reference external" href="https://numpy.org/install/">install</a>)</p></li>
+<li><p><a class="reference external" href="https://pandas.pydata.org/">pandas</a> (<a class="reference external" href="https://pandas.pydata.org/docs/getting_started/install.html">install</a>)</p></li>
+<li><p><a class="reference external" href="https://scipy.org/">scipy</a> (<a class="reference external" href="https://scipy.org/install/">install</a>)</p></li>
+<li><p><a class="reference external" href="https://scanpy.readthedocs.io/en/stable/">scanpy</a> (<a class="reference external" href="https://scanpy.readthedocs.io/en/stable/installation.html">install</a>)</p></li>
+<li><p><a class="reference external" href="https://anndata.scverse.org/en/stable/">anndata</a> (<a class="reference external" href="https://anndata.scverse.org/en/stable/installation.html">install</a>)</p></li>
+<li><p><a class="reference external" href="https://matplotlib.org/stable/">matplotlib</a> (<a class="reference external" href="https://matplotlib.org/stable/install/index.html">install</a>)</p></li>
+</ol>
+<p>pip installs these automatically when you install ccAFv2.</p>
+</section>
+</section>
+<section id="installing-ccafv2">
+<h2>Installing ccAFv2<a class="headerlink" href="#installing-ccafv2" title="Link to this heading"></a></h2>
+<p>Install ccAFv2 from PyPI:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>ccAFv2
+</pre></div>
+</div>
+<p>Or install the latest version directly from GitHub:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/plaisier-lab/ccAFv2_py.git
+</pre></div>
+</div>
+</section>
+<section id="setting-up-a-docker-container">
+<h2>Setting up a Docker container<a class="headerlink" href="#setting-up-a-docker-container" title="Link to this heading"></a></h2>
+<p>To run ccAFv2 in Docker, first <a class="reference external" href="https://docs.docker.com/get-docker/">install Docker</a>. Then, from the command line, pull a Miniconda image:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>pull<span class="w"> </span>anaconda/miniconda
+</pre></div>
+</div>
+<p>Start the container, replacing <code class="docutils literal notranslate"><span class="pre">&lt;path</span> <span class="pre">to</span> <span class="pre">scRNA-seq</span> <span class="pre">data</span> <span class="pre">directory&gt;</span></code> with the directory that contains the scRNA-seq data you want to classify:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>-v<span class="w"> </span><span class="s1">&#39;&lt;path to scRNA-seq data directory&gt;:/files&#39;</span><span class="w"> </span>anaconda/miniconda
+</pre></div>
+</div>
+<p>This starts the container in interactive mode and leaves you at a command prompt. Install git and a C compiler:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>apt-get<span class="w"> </span>update
+apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>git<span class="w"> </span>build-essential
+</pre></div>
+</div>
+<p>Then install ccAFv2:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/plaisier-lab/ccAFv2_py.git
+</pre></div>
+</div>
+<p>You’re now ready to run ccAFv2 on your data in the <code class="docutils literal notranslate"><span class="pre">/files</span></code> directory.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="About.html" class="btn btn-neutral float-left" title="About ccAFv2" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Tutorials.html" class="btn btn-neutral float-right" title="Tutorials" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Christopher Plaisier.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

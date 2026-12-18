@@ -1,0 +1,77 @@
+:py:mod:`ccAFv2.ccAFv2`
+=======================
+
+.. py:module:: ccAFv2.ccAFv2
+
+.. autodoc2-docstring:: ccAFv2.ccAFv2
+   :allowtitles:
+
+Module Contents
+---------------
+
+Functions
+~~~~~~~~~
+
+.. list-table::
+   :class: autosummary longtable
+   :align: left
+
+   * - :py:obj:`angles_to_vonmises_bins <ccAFv2.ccAFv2.angles_to_vonmises_bins>`
+     - .. autodoc2-docstring:: ccAFv2.ccAFv2.angles_to_vonmises_bins
+          :summary:
+   * - :py:obj:`project_cycle_from_matrix <ccAFv2.ccAFv2.project_cycle_from_matrix>`
+     - .. autodoc2-docstring:: ccAFv2.ccAFv2.project_cycle_from_matrix
+          :summary:
+   * - :py:obj:`project_cycle_from_anndata <ccAFv2.ccAFv2.project_cycle_from_anndata>`
+     - .. autodoc2-docstring:: ccAFv2.ccAFv2.project_cycle_from_anndata
+          :summary:
+   * - :py:obj:`predict_labels <ccAFv2.ccAFv2.predict_labels>`
+     - .. autodoc2-docstring:: ccAFv2.ccAFv2.predict_labels
+          :summary:
+   * - :py:obj:`plot_UMAP <ccAFv2.ccAFv2.plot_UMAP>`
+     - .. autodoc2-docstring:: ccAFv2.ccAFv2.plot_UMAP
+          :summary:
+   * - :py:obj:`plot_circ_manifold <ccAFv2.ccAFv2.plot_circ_manifold>`
+     - .. autodoc2-docstring:: ccAFv2.ccAFv2.plot_circ_manifold
+          :summary:
+   * - :py:obj:`regress_out_cell_cycle <ccAFv2.ccAFv2.regress_out_cell_cycle>`
+     - .. autodoc2-docstring:: ccAFv2.ccAFv2.regress_out_cell_cycle
+          :summary:
+
+API
+~~~
+
+.. py:function:: angles_to_vonmises_bins(angles, n_bins=10, kappa=4.0)
+   :canonical: ccAFv2.ccAFv2.angles_to_vonmises_bins
+
+   .. autodoc2-docstring:: ccAFv2.ccAFv2.angles_to_vonmises_bins
+
+.. py:function:: project_cycle_from_matrix(expr, ref_m, center_pc1=0, center_pc2=0)
+   :canonical: ccAFv2.ccAFv2.project_cycle_from_matrix
+
+   .. autodoc2-docstring:: ccAFv2.ccAFv2.project_cycle_from_matrix
+
+.. py:function:: project_cycle_from_anndata(adata, ref_m, reduction_name='cc_Projection', position_col='thetaPos', center_pc1=0, center_pc2=0)
+   :canonical: ccAFv2.ccAFv2.project_cycle_from_anndata
+
+   .. autodoc2-docstring:: ccAFv2.ccAFv2.project_cycle_from_anndata
+
+.. py:function:: predict_labels(new_data, species='human', gene_id='ensembl', threshold=0, include_g0=False, genes_all=_genes_all, classes=_classes, u5_ref=_u5_ref, rownames_u5_ref=_rownames_u5_ref, debug=False)
+   :canonical: ccAFv2.ccAFv2.predict_labels
+
+   .. autodoc2-docstring:: ccAFv2.ccAFv2.predict_labels
+
+.. py:function:: plot_UMAP(data_scnpy, show_figure=False, fig_save_path=None)
+   :canonical: ccAFv2.ccAFv2.plot_UMAP
+
+   .. autodoc2-docstring:: ccAFv2.ccAFv2.plot_UMAP
+
+.. py:function:: plot_circ_manifold(data_scnpy, n_bins=10, fig_save_path=None)
+   :canonical: ccAFv2.ccAFv2.plot_circ_manifold
+
+   .. autodoc2-docstring:: ccAFv2.ccAFv2.plot_circ_manifold
+
+.. py:function:: regress_out_cell_cycle(data_scnpy, species='human', gene_id='ensembl', spatial=False, genes_all=_genes_all)
+   :canonical: ccAFv2.ccAFv2.regress_out_cell_cycle
+
+   .. autodoc2-docstring:: ccAFv2.ccAFv2.regress_out_cell_cycle

@@ -603,10 +603,11 @@ def plot_circ_manifold(data_scnpy,
 
 # Prepare expression module scores for regressing out the cell cycle
 def regress_out_cell_cycle(data_scnpy,
-                                      species = 'human',
-                                      gene_id = 'ensembl',
-                                      spatial = False,
-                                      genes_all = _genes_all):
+                           cc_states = ['Neural G0', 'Late G1','S','S/G2','G2/M','M/Early G1'],
+                           species = 'human',
+                           gene_id = 'ensembl',
+                           spatial = False,
+                           genes_all = _genes_all):
     """
     Prepare expression module scores for regressing out the cell cycle
 
@@ -627,11 +628,11 @@ def regress_out_cell_cycle(data_scnpy,
     """
 
     # Iterate through all the clusters and generate a module score
-    for cluster in ['Neural G0','Late G1','S','S/G2','G2/M','M/EarlyG1']:
-        sc.tl.score_genes(data_scnpy, gene_list = _genes_all.loc[_genes_all[cluster]==1, species+'_'+gene_id], score_name = cluster+'_ModScore')
+    for cluster in cc_states:
+        sc.tl.score_genes(data_scnpy, gene_list = list(_genes_all.loc[_genes_all[cluster]==1, species+'_'+gene_id], score_name = cluster+'_ModScore'))
     
     # Regress out the cell cycle
-    sc.pp.regess_out(data_scnpy, [i+'_ModScore' for i in ['Neural G0','Late G1','S','S/G2','G2/M','M/EarlyG1']])
+    sc.pp.regess_out(data_scnpy, [i+'_ModScore' for i in ['Late G1','S','S/G2','G2/M','M/EarlyG1']])
 
     return(data_scnpy)
 

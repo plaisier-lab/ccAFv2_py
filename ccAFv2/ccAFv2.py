@@ -637,7 +637,7 @@ def regress_out_cell_cycle(data_scnpy,
         sc.tl.score_genes(data_scnpy, gene_list = cluster_genes, score_name = cluster+'_ModScore', use_raw = use_raw)
     
     # Regress out the cell cycle
-    sc.pp.regess_out(data_scnpy, [i+'_ModScore' for i in ['Late G1','S','S/G2','G2/M','M/EarlyG1']])
+    sc.pp.regress_out(data_scnpy, [i+'_ModScore' for i in cc_states])
 
     return(data_scnpy)
 

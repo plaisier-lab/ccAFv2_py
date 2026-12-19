@@ -631,11 +631,10 @@ def regress_out_cell_cycle(data_scnpy,
     # Iterate through all the clusters and generate a module score
     print('Preparing for regression...')
     for cluster in cc_states:
-        print(cluster)
+        print('\t'+cluster)
         cluster_genes = list(_genes_all.loc[_genes_all[cluster]==1, species+'_'+gene_id])
-        print(cluster_genes)
         sc.tl.score_genes(data_scnpy, gene_list = cluster_genes, score_name = cluster+'_ModScore', use_raw = use_raw)
-    
+    print('Regressing out cell cycle.')
     # Regress out the cell cycle
     sc.pp.regress_out(data_scnpy, [i+'_ModScore' for i in cc_states])
 

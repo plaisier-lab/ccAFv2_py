@@ -51,8 +51,12 @@ data_path = '/files/ccAFv2_py/data/W8-1_normalized_ensembl.h5ad'
 pcw8_adata = sc.io.read_h5ad(data_path)
 pcw8_adata.obs['ccAFv2_orig'] = pcw8_adata.obs['ccAFv2']
 pcw8_ccAFv2 = ccAFv2.predict_labels(pcw8_adata, include_g0=True)
-ccAFv2.plot_UMAP(pcw8_ccAFv2, show_figure=False, fig_save_path='_pcw8_hNSC.pdf')
-ccAFv2.plot_circ_manifold(pcw8_ccAFv2, 10, '/files/ccAFv2_py/circ_pcw8_hNSC.pdf')
+ccAFv2.plot_UMAP(pcw8_ccAFv2, show_figure=False, fig_save_path='pcw8_hNSC.pdf')
+#ccAFv2.plot_circ_manifold(pcw8_ccAFv2, 10, '/files/ccAFv2_py/circ_pcw8_hNSC.pdf')
+pcw8_ccAFv2_regressed = ccAFv2.regress_out_cell_cycle(pcw8_ccAFv2, species = 'human', gene_id = 'ensembl')
+ccAFv2.plot_UMAP(pcw8_ccAFv2_regressed, show_figure=False, fig_save_path='pcw8_hNSC_regressed.pdf')
+pcw8_ccAFv2_regressed = ccAFv2.regress_out_cell_cycle(pcw8_ccAFv2, cc_states = ['Late G1','S','S/G2','G2/M','M/Early G1'], species = 'human', gene_id = 'ensembl')
+ccAFv2.plot_UMAP(pcw8_ccAFv2_regressed, show_figure=False, fig_save_path='pcw8_hNSC_regressed_noNeuralG0.pdf')
 pcw8_ccAFv2.obs.to_csv('/files/ccAFv2_py/ccAFv2_py_11_18_2026.csv')
 
 

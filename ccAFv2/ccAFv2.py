@@ -629,7 +629,7 @@ def regress_out_cell_cycle(data_scnpy,
 
     # Iterate through all the clusters and generate a module score
     for cluster in cc_states:
-        sc.tl.score_genes(data_scnpy, gene_list = list(_genes_all.loc[_genes_all[cluster]==1, species+'_'+gene_id], score_name = cluster+'_ModScore'))
+        sc.tl.score_genes(data_scnpy, gene_list = list(_genes_all.loc[_genes_all[cluster]==1, species+'_'+gene_id]), score_name = cluster+'_ModScore'))
     
     # Regress out the cell cycle
     sc.pp.regess_out(data_scnpy, [i+'_ModScore' for i in ['Late G1','S','S/G2','G2/M','M/EarlyG1']])

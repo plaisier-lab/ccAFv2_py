@@ -1,0 +1,269 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ccAFv2.ccAFv2 &mdash; ccAFv2 2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            ccAFv2
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../About.html">About ccAFv2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Install.html">Install</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../index.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">ccAFv2</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ccAFv2.ccAFv2</span></code></li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/apidocs/ccAFv2/ccAFv2.ccAFv2.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-ccAFv2.ccAFv2">
+<span id="ccafv2-ccafv2"></span><h1><a class="reference internal" href="#module-ccAFv2.ccAFv2" title="ccAFv2.ccAFv2"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ccAFv2.ccAFv2</span></code></a><a class="headerlink" href="#module-ccAFv2.ccAFv2" title="Link to this heading"></a></h1>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<section id="functions">
+<h3>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h3>
+<table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ccAFv2.ccAFv2.angles_to_vonmises_bins" title="ccAFv2.ccAFv2.angles_to_vonmises_bins"><code class="xref py py-obj docutils literal notranslate"><span class="pre">angles_to_vonmises_bins</span></code></a></p></td>
+<td><p>Convert angles (radians) into n-bin probability vectors using
+a von Mises distribution centered at each angle.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ccAFv2.ccAFv2.project_cycle_from_matrix" title="ccAFv2.ccAFv2.project_cycle_from_matrix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">project_cycle_from_matrix</span></code></a></p></td>
+<td><p>Project expression data onto reference component loadings.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ccAFv2.ccAFv2.project_cycle_from_anndata" title="ccAFv2.ccAFv2.project_cycle_from_anndata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">project_cycle_from_anndata</span></code></a></p></td>
+<td><p>Project AnnData expression data onto a reference embedding.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ccAFv2.ccAFv2.predict_labels" title="ccAFv2.ccAFv2.predict_labels"><code class="xref py py-obj docutils literal notranslate"><span class="pre">predict_labels</span></code></a></p></td>
+<td><p>predict_new_data takes in a pandas dataframe and the trained ccAFv2 model.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ccAFv2.ccAFv2.plot_UMAP" title="ccAFv2.ccAFv2.plot_UMAP"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_UMAP</span></code></a></p></td>
+<td><p>Plot UMAP of classified data</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#ccAFv2.ccAFv2.plot_circ_manifold" title="ccAFv2.ccAFv2.plot_circ_manifold"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_circ_manifold</span></code></a></p></td>
+<td><p>Plot cells onto a unit circle</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#ccAFv2.ccAFv2.regress_out_cell_cycle" title="ccAFv2.ccAFv2.regress_out_cell_cycle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">regress_out_cell_cycle</span></code></a></p></td>
+<td><p>Prepare expression module scores for regressing out the cell cycle</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="api">
+<h3>API<a class="headerlink" href="#api" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="ccAFv2.ccAFv2.angles_to_vonmises_bins">
+<span class="sig-prename descclassname"><span class="pre">ccAFv2.ccAFv2.</span></span><span class="sig-name descname"><span class="pre">angles_to_vonmises_bins</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">angles</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kappa</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ccAFv2.ccAFv2.angles_to_vonmises_bins" title="Link to this definition"></a></dt>
+<dd><p>Convert angles (radians) into n-bin probability vectors using
+a von Mises distribution centered at each angle.</p>
+<dl class="simple">
+<dt>angles<span class="classifier">array-like</span></dt><dd><p>Angles in radians.</p>
+</dd>
+<dt>n_bins<span class="classifier">int</span></dt><dd><p>Number of circular bins.</p>
+</dd>
+<dt>kappa<span class="classifier">float</span></dt><dd><p>Concentration parameter of the von Mises distribution.
+Larger values produce narrower distributions.</p>
+</dd>
+</dl>
+<blockquote>
+<div><p>pd.DataFrame: Rows correspond to input angles. Columns are bin probabilities summing to 1.</p>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ccAFv2.ccAFv2.project_cycle_from_matrix">
+<span class="sig-prename descclassname"><span class="pre">ccAFv2.ccAFv2.</span></span><span class="sig-name descname"><span class="pre">project_cycle_from_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref_m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center_pc1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center_pc2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ccAFv2.ccAFv2.project_cycle_from_matrix" title="Link to this definition"></a></dt>
+<dd><p>Project expression data onto reference component loadings.</p>
+<dl class="simple">
+<dt>expr<span class="classifier">pandas.DataFrame</span></dt><dd><p>Expression matrix with genes as rows and cells as columns.</p>
+</dd>
+<dt>ref_m<span class="classifier">pandas.DataFrame</span></dt><dd><p>Reference loadings with genes as rows and components as columns.</p>
+</dd>
+<dt>center_pc1, center_pc2<span class="classifier">float</span></dt><dd><p>Coordinates to subtract from the first two projected components.</p>
+</dd>
+</dl>
+<blockquote>
+<div><dl class="simple">
+<dt>dict: ‘projection’: cells by components DataFrame.</dt><dd><p>‘position’: Series containing each cell’s angle in radians.</p>
+</dd>
+</dl>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ccAFv2.ccAFv2.project_cycle_from_anndata">
+<span class="sig-prename descclassname"><span class="pre">ccAFv2.ccAFv2.</span></span><span class="sig-name descname"><span class="pre">project_cycle_from_anndata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">adata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref_m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reduction_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cc_Projection'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'thetaPos'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center_pc1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center_pc2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ccAFv2.ccAFv2.project_cycle_from_anndata" title="Link to this definition"></a></dt>
+<dd><p>Project AnnData expression data onto a reference embedding.</p>
+<p>Uses adata.X when layer=None, otherwise adata.layers[layer].
+Modifies and returns adata.</p>
+<dl class="simple">
+<dt>Results are stored in:</dt><dd><p>adata.obsm[reduction_name]
+adata.obs[position_col]
+adata.uns[reduction_name]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ccAFv2.ccAFv2.predict_labels">
+<span class="sig-prename descclassname"><span class="pre">ccAFv2.ccAFv2.</span></span><span class="sig-name descname"><span class="pre">predict_labels</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">new_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">species</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'human'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gene_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ensembl'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_g0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">genes_all</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">_genes_all</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">classes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">_classes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u5_ref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">_u5_ref</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rownames_u5_ref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">_rownames_u5_ref</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">debug</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ccAFv2.ccAFv2.predict_labels" title="Link to this definition"></a></dt>
+<dd><p>predict_new_data takes in a pandas dataframe and the trained ccAFv2 model.</p>
+<dl class="simple">
+<dt>new_data<span class="classifier">annData object</span></dt><dd><p>New scRNA-seq dataset to be classified.</p>
+</dd>
+<dt>species: string</dt><dd><p>Species of the cells to be classified, currently supports ‘human’ and ‘mouse’, default = ‘human’.</p>
+</dd>
+<dt>gene_id: string</dt><dd><p>Gene IDs for the scRNA-seq dataset, currently supports ‘ensembl’ and ‘symbol’, default = ‘ensembl’.</p>
+</dd>
+<dt>threshold<span class="classifier">float</span></dt><dd><p>The threshold for likelihoods from the neural network classifier model, default = 0.</p>
+</dd>
+<dt>include_g0<span class="classifier">bool</span></dt><dd><p>Whether or not to provide G0, G1, and Late G1 or to collapse them into a G0/G1 state. Best practice is to set to True if not applying to neuroepithelial derived cells, default = False.</p>
+</dd>
+</dl>
+<blockquote>
+<div><p>pd.Series: Series of labels for each single cell.</p>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ccAFv2.ccAFv2.plot_UMAP">
+<span class="sig-prename descclassname"><span class="pre">ccAFv2.ccAFv2.</span></span><span class="sig-name descname"><span class="pre">plot_UMAP</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data_scnpy</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_figure</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fig_save_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ccAFv2.ccAFv2.plot_UMAP" title="Link to this definition"></a></dt>
+<dd><p>Plot UMAP of classified data</p>
+<dl class="simple">
+<dt>data_scnpy<span class="classifier">annData object</span></dt><dd><p>New scRNA-seq dataset to be classified.</p>
+</dd>
+<dt>show_figure: bool</dt><dd><p>If False then returns an axis object, if True then shows plot and doesn’t return axis object.</p>
+</dd>
+<dt>fig_save_path: string or pathlib object</dt><dd><p>Path of figure or image to save.  File type is infered from the file extension (pdf, jpg, png, etc)</p>
+</dd>
+</dl>
+<blockquote>
+<div><p>png, jpg, pdf: Figure of cells with ccAFv2 labels overlaid.</p>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ccAFv2.ccAFv2.plot_circ_manifold">
+<span class="sig-prename descclassname"><span class="pre">ccAFv2.ccAFv2.</span></span><span class="sig-name descname"><span class="pre">plot_circ_manifold</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data_scnpy</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fig_save_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ccAFv2.ccAFv2.plot_circ_manifold" title="Link to this definition"></a></dt>
+<dd><p>Plot cells onto a unit circle</p>
+<dl class="simple">
+<dt>data_scnpy<span class="classifier">annData object</span></dt><dd><p>scRNA-seq dataset to be plotted.</p>
+</dd>
+<dt>n_bins<span class="classifier">int</span></dt><dd><p>Number of equal sized bins to chop the unit circle into, defaults to 10.</p>
+</dd>
+<dt>fig_save_path: string or pathlib object</dt><dd><p>Path of figure or image to save.  File type is infered from the file extension (pdf, jpg, png, etc)</p>
+</dd>
+</dl>
+<blockquote>
+<div><p>png, jpg, pdf: Figure of cells mapped onto circular manifold.</p>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ccAFv2.ccAFv2.regress_out_cell_cycle">
+<span class="sig-prename descclassname"><span class="pre">ccAFv2.ccAFv2.</span></span><span class="sig-name descname"><span class="pre">regress_out_cell_cycle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data_scnpy</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cc_states</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">['Neural</span> <span class="pre">G0',</span> <span class="pre">'Late</span> <span class="pre">G1',</span> <span class="pre">'S',</span> <span class="pre">'S/G2',</span> <span class="pre">'G2/M',</span> <span class="pre">'M/Early</span> <span class="pre">G1']</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">species</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'human'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gene_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ensembl'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spatial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_raw</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">genes_all</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">_genes_all</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ccAFv2.ccAFv2.regress_out_cell_cycle" title="Link to this definition"></a></dt>
+<dd><p>Prepare expression module scores for regressing out the cell cycle</p>
+<dl class="simple">
+<dt>data_scnpy<span class="classifier">annData object</span></dt><dd><p>scRNA-seq dataset to be plotted.</p>
+</dd>
+<dt>species<span class="classifier">str</span></dt><dd><p>from which species did the samples originate, either ‘human’ or ‘mouse’, defaults to ‘human’</p>
+</dd>
+<dt>gene_id<span class="classifier">str</span></dt><dd><p>what type of gene ID is used, either ‘ensembl’ or ‘symbol’, defaults to ‘ensembl’</p>
+</dd>
+<dt>spatial<span class="classifier">bool</span></dt><dd><p>whether the data is spatial, defaults to FALSE</p>
+</dd>
+</dl>
+<blockquote>
+<div><p>adata: adata object that has the cell cycle regressed out.</p>
+</div></blockquote>
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Christopher Plaisier.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

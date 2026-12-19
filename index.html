@@ -1,0 +1,163 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ccAFv2: Cell cycle classifier for Python and scanpy &mdash; ccAFv2 2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=60dbed4a"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="About ccAFv2" href="About.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            ccAFv2
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="About.html">About ccAFv2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Install.html">Install</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="apidocs/index.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">ccAFv2</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">ccAFv2: Cell cycle classifier for Python and scanpy</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ccafv2-cell-cycle-classifier-for-python-and-scanpy">
+<h1>ccAFv2: Cell cycle classifier for Python and scanpy<a class="headerlink" href="#ccafv2-cell-cycle-classifier-for-python-and-scanpy" title="Link to this heading"></a></h1>
+<p><img alt="U5 hNSC cell cycle and unit circle mapping" src="https://plaisier-lab.github.io/ccafv2_R/images/logo.png?raw=True" /></p>
+<p><strong>ccAFv2</strong> is a high-resolution classifier that identifies cell cycle states in single-cell RNA-seq (scRNA-seq) data. It was trained on human neural stem cells and classifies six cell cycle states (G1, Late G1, S, S/G2, G2/M, and M/Early G1) plus a quiescent-like Neural G0 state. A tunable threshold lets you filter out less certain classifications. ccAFv2 outperforms existing methods while resolving more cell cycle states.</p>
+<p>Key applications of ccAFv2:</p>
+<ul class="simple">
+<li><p>Identify cell cycle states in diverse cell types and germ layers.</p></li>
+<li><p>Classify single-cell, single-nucleus, and spatial transcriptomics data across species.</p></li>
+<li><p>Regress out cell cycle expression patterns to reveal other biological signals.</p></li>
+<li><p>Use it as an <a class="reference external" href="https://github.com/plaisier-lab/ccAFv2_R">R package</a> (Seurat integration) or a <a class="reference external" href="https://pypi.org/project/ccAFv2/">Python package</a> (scanpy integration).</p></li>
+</ul>
+<p>This is the documentation for the Python package, which runs ccAFv2 within <a class="reference external" href="https://scanpy.readthedocs.io/en/stable/">scanpy</a> analysis workflows. The input is single-cell, single-nucleus, or spatial RNA-seq data. The pages below show how to install ccAFv2, run it on scanpy AnnData objects, and plot and use the results.</p>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="About.html">About ccAFv2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="About.html#references">References</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Install.html">Install</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Install.html#dependencies">Dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Install.html#installing-ccafv2">Installing ccAFv2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Install.html#setting-up-a-docker-container">Setting up a Docker container</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Tutorials.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Tutorials.html#classifying-human-neural-stem-cells-at-8-post-conception-weeks">Classifying human neural stem cells at 8 post-conception weeks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="apidocs/index.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="apidocs/ccAFv2/ccAFv2.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ccAFv2</span></code></a></li>
+</ul>
+</li>
+</ul>
+</div>
+<section id="maintainers">
+<h2>Maintainers<a class="headerlink" href="#maintainers" title="Link to this heading"></a></h2>
+<p>For issues or comments, please contact <a class="reference external" href="mailto:plaisier&#37;&#52;&#48;asu&#46;edu">Christopher Plaisier, PhD</a>.</p>
+<p>For other scRNA-seq packages from the Plaisier Lab, see <a class="reference external" href="https://github.com/plaisier-lab">&#64;plaisier-lab</a>.</p>
+</section>
+<section id="contributing">
+<h2>Contributing<a class="headerlink" href="#contributing" title="Link to this heading"></a></h2>
+<p>Feel free to dive in! <a class="reference external" href="https://github.com/plaisier-lab/ccAFv2_py/issues/new">Open an issue</a> or submit a pull request.</p>
+</section>
+<section id="citation">
+<h2>Citation<a class="headerlink" href="#citation" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>Citation for ccAFv2 (version 2)</strong>:</p></li>
+</ol>
+<p><a class="reference external" href="https://doi.org/10.1101/2024.04.16.589816">Classifying cell cycle states and a quiescent-like G0 state using single-cell transcriptomics.</a> Samantha A. O’Connor, Leonor Garcia, Anoop P. Patel, Benjamin B. Bartelle, Jean-Philippe Hugnot, Patrick J. Paddison, Christopher L. Plaisier. bioRxiv [Preprint]. 2024 Apr 20:2024.04.16.589816. doi: <a class="reference external" href="https://doi.org/10.1101/2024.04.16.589816">10.1101/2024.04.16.589816</a>. PMID: <a class="reference external" href="https://pubmed.ncbi.nlm.nih.gov/38659838/">38659838</a></p>
+<ol class="arabic simple" start="2">
+<li><p><strong>Citation for ccAF (version 1)</strong>:</p></li>
+</ol>
+<p><a class="reference external" href="https://www.embopress.org/doi/full/10.15252/msb.20209522">Neural G0: a quiescent-like state found in neuroepithelial-derived cells and glioma.</a> Samantha A. O’Connor, Heather M. Feldman, Chad M. Toledo, Sonali Arora, Pia Hoellerbauer, Philip Corrin, Lucas Carter, Megan Kufeld, Hamid Bolouri, Ryan Basom, Jeffrey Delrow, Jose L. McFaline-Figueroa, Cole Trapnell, Steven M. Pollard, Anoop Patel, Patrick J. Paddison, Christopher L. Plaisier. Mol Syst Biol. 2021 Jun;17(6):e9522. doi: <a class="reference external" href="https://doi.org/10.15252/msb.20209522">10.15252/msb.20209522</a>. PMID: <a class="reference external" href="https://pubmed.ncbi.nlm.nih.gov/34101353/">34101353</a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="About.html" class="btn btn-neutral float-right" title="About ccAFv2" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Christopher Plaisier.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
